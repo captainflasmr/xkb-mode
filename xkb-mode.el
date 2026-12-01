@@ -1,7 +1,7 @@
-;;; xkb-mode.el --- Major mode for editing X Keyboard Extension (XKB) files
+;;; xkb-mode.el --- Major mode for editing X Keyboard Extension (XKB) files  -*- lexical-binding: t; -*-
 ;;
 ;; Author: James Dyer <captainflasmr@gmail.com>
-;; Version: 0.1.0
+;; Version: 0.3.0
 ;; Package-Requires: ((emacs "25.1"))
 ;; Keywords: convenience
 ;; URL: https://github.com/captainflasmr/xkb-mode
@@ -142,6 +142,18 @@
 
 ;;;###autoload
 (add-to-list 'auto-mode-alist '("\\.xkb\\'" . xkb-mode))
+
+;; Most XKB files on a system (for example /usr/share/X11/xkb/symbols/*)
+;; do not have a .xkb extension, so detect them from their contents too.
+;;;###autoload
+(add-to-list 'magic-mode-alist
+             (cons (concat "\\`\\(?:"
+                           "[ \t]*\\(?:#\\|//\\).*\n\\|"
+                           "[ \t]*\n\\|"
+                           "[ \t]*\\(?:default\\|partial\\|hidden\\)[^\n]*\n"
+                           "\\)*[ \t]*xkb_"
+                           "\\(?:keycodes\\|keymap\\|types\\|compatibility\\|symbols\\|geometry\\)\\_>")
+                   #'xkb-mode))
 
 (provide 'xkb-mode)
 
