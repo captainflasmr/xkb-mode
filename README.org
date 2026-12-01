@@ -18,6 +18,8 @@ xkb-mode is an Emacs major mode designed to facilitate the editing of XKB files,
   - Add a syntax table for `#` and `//` comments, and insert `//` by default.
   - Add `xkb-indent-offset` (default 4) and replace the old indentation scan
     with syntax-aware indentation.
+  - Fix font-lock for `<...>` key names, `type[GroupN]` values, and
+    `ISO_*`/`XF86` keysyms, and remove duplicate patterns.
 
   Version 0.2.0
 
