@@ -30,43 +30,46 @@
 
 (require 'regexp-opt)
 
+(defgroup xkb nil
+  "Major mode for editing XKB files."
+  :group 'languages
+  :prefix "xkb-")
+
+(defcustom xkb-indent-offset 4
+  "Number of spaces per indentation level in `xkb-mode'."
+  :type 'integer
+  :safe #'natnump
+  :group 'xkb)
+
+(defvar xkb-mode-syntax-table
+  (let ((table (make-syntax-table)))
+    (modify-syntax-entry ?# "< b" table)
+    (modify-syntax-entry ?/ ". 12b" table)
+    (modify-syntax-entry ?\n "> b" table)
+    table)
+  "Syntax table for `xkb-mode'.")
+
 (defun xkb-indent-line ()
   "Indent current line as XKB code."
   (interactive)
-  (beginning-of-line)
-  (if (bobp)  ; Check if it's the beginning of the buffer
-      (indent-line-to 0)  ; Set indent to 0 at the start of the buffer.
-    (let ((not-indented t) (cur-indent nil))
-      ; If the line starts with '}', potentially reduce indentation.
-      (if (looking-at "^[ \t]*}")
-          (progn
-            (save-excursion
-              (forward-line -1)
-              (setq cur-indent (- (current-indentation) tab-width)))
-            (when (< cur-indent 0)
-                (setq cur-indent 0)))
-        (save-excursion
-          ; Move up through the lines to find context for indentation.
-          (while not-indented
-            (forward-line -1)
-            (cond
-             ((looking-at "^.*[ \t]*}") ; Matches a closing block.
-              (setq cur-indent (current-indentation))
-              (setq not-indented nil))
-             ((looking-at "^.*[ \t]*{") ; Matches an opening block, increase indent.
-              (setq cur-indent (+ (current-indentation) tab-width))
-              (setq not-indented nil))
-             ((bobp)  ; Reached the beginning of the buffer.
-              (setq not-indented nil))
-             ((and (not cur-indent) (not (looking-at "^.*[ \t]*$"))) ; Non-blank line without prior context
-              (setq cur-indent (current-indentation)))))))
-      (indent-line-to (or cur-indent (current-indentation) 0)))))
+  (let* ((closing (save-excursion
+                    (beginning-of-line)
+                    (looking-at "[ \t]*[]})]")))
+         (depth (save-excursion
+                  (beginning-of-line)
+                  (car (syntax-ppss))))
+         (indent (* xkb-indent-offset
+                    (max 0 (if closing (1- depth) depth)))))
+    (save-excursion
+      (indent-line-to indent))
+    (when (< (current-column) indent)
+      (back-to-indentation))))
 
 ;;;###autoload
 (define-derived-mode xkb-mode prog-mode "XKB"
   "Major mode for editing XKB keyboard layout files."
   ;; Syntax highlighting
-  (setq font-lock-defaults
+  (setq-local font-lock-defaults
     `((
         ;; Comments
         ("\\(\\(#\\|//\\).*\\)" . font-lock-comment-face)
@@ -131,7 +134,8 @@
             ")\\>")
           . font-lock-variable-name-face))))
   ;; Comments
-  (setq-local comment-start "#")
+  (setq-local comment-start "//")
+  (setq-local comment-start-skip "\\(?://+\\|#+\\)[ \t]*")
   (setq-local comment-end "")
   ;; Indentation
   (setq-local indent-tabs-mode nil)

@@ -18,6 +18,9 @@ Version 0.3.0 (unreleased)
 - Recognize extensionless XKB files from their contents.
 - Use buffer-local settings in the mode body and remove the redundant
   `kill-all-local-variables` call (PR #3).
+- Add a syntax table for `#` and `//` comments, and insert `//` by default.
+- Add `xkb-indent-offset` (default 4) and replace the old indentation scan
+  with syntax-aware indentation.
 
 Version 0.2.0
 

@@ -15,6 +15,9 @@ xkb-mode is an Emacs major mode designed to facilitate the editing of XKB files,
   - Recognize extensionless XKB files from their contents.
   - Use buffer-local settings in the mode body and remove the redundant
     `kill-all-local-variables` call (PR #3).
+  - Add a syntax table for `#` and `//` comments, and insert `//` by default.
+  - Add `xkb-indent-offset` (default 4) and replace the old indentation scan
+    with syntax-aware indentation.
 
   Version 0.2.0
 
@@ -70,11 +73,15 @@ Then either manually load it or add it to your configuration to be loaded at sta
 
 * Usage
 
-Opening any .xkb file with Emacs should automatically enable xkb-mode, providing you with syntax highlighting and indentation support for editing XKB files.
+Opening an XKB file with Emacs should automatically enable xkb-mode, providing
+you with syntax highlighting and indentation support.  This includes
+extensionless files such as those under /usr/share/X11/xkb.
 
 * Customization
 
-Currently, xkb-mode provides a basic set of features optimized for general usage. Future versions may include customizable options based on user feedback.
+~xkb-indent-offset~ controls the number of spaces used for each indentation
+level (default 4).  Set it in your init file or via
+~M-x customize-group RET xkb RET~.
 
 * Contributing
 
