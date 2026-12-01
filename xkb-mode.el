@@ -65,7 +65,6 @@
 ;;;###autoload
 (define-derived-mode xkb-mode prog-mode "XKB"
   "Major mode for editing XKB keyboard layout files."
-  (kill-all-local-variables)
   ;; Syntax highlighting
   (setq font-lock-defaults
     `((
@@ -132,11 +131,11 @@
             ")\\>")
           . font-lock-variable-name-face))))
   ;; Comments
-  (setq comment-start "#")
-  (setq comment-end "")
+  (setq-local comment-start "#")
+  (setq-local comment-end "")
   ;; Indentation
-  (setq indent-tabs-mode nil)
-  (setq indent-line-function #'xkb-indent-line)
+  (setq-local indent-tabs-mode nil)
+  (setq-local indent-line-function #'xkb-indent-line)
   ;; Key bindings
   ;; Here we could add key bindings specific to XKB editing if necessary
   )
