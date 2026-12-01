@@ -4,33 +4,15 @@
 
 * Summary
 
-A Major mode for editing X Keyboard Extension (XKB) files
+A major mode for editing X Keyboard Extension (XKB) files
 
 xkb-mode is an Emacs major mode designed to facilitate the editing of XKB files, providing syntax highlighting and other useful editing features tailored specifically for XKB file format. Whether you're customizing keyboard layouts or diving into the details of X Keyboard Extension configurations, xkb-mode aims to make the task more efficient and enjoyable.
 
 ** Whats New
-  Version 0.3.0 (unreleased)
+  Version 0.3.0 adds content-based detection for extensionless XKB files,
+  a comment syntax table, configurable indentation, and font-lock fixes.
+  See [[file:CHANGELOG.org]] for the full release history.
 
-  - Add `lexical-binding` for byte-compiler cleanliness.
-  - Recognize extensionless XKB files from their contents.
-  - Use buffer-local settings in the mode body and remove the redundant
-    `kill-all-local-variables` call (PR #3).
-  - Add a syntax table for `#` and `//` comments, and insert `//` by default.
-  - Add `xkb-indent-offset` (default 4) and replace the old indentation scan
-    with syntax-aware indentation.
-  - Fix font-lock for `<...>` key names, `type[GroupN]` values, and
-    `ISO_*`/`XF86` keysyms, and remove duplicate patterns.
-
-  Version 0.2.0
-
-  - Correct version from 0.6.0 to 0.2.0 to reflect the actual stage of
-    development.
-  - Remove the 'Alternatives' section, streamlining the introduction.
-  - Improve code formatting for better readability and maintenance. This
-    includes more consistent use of newlines and arrangement of font lock
-    faces.
-  - Use `#'` prefix for function symbols as a best practice, explicitly
-    marking `xkb-indent-line` as a function, enhancing code clarity.
 ** Screenshot
 
 #+attr_org: :width 300px
@@ -99,16 +81,20 @@ For any questions or suggestions, please contact James Dyer at captainflasmr@gma
 
 Visit our GitHub repository: https://github.com/captainflasmr/xkb-mode for more information and updates.
 
-This README provides a concise but comprehensive overview of what the `xkb-mode` package is, how to get it installed, and how to use it, alongside encouraging community contributions and providing licensing info.
+* Issues and roadmap
 
-* ISSUES
-  NONE
-* TODOs / ROADMAP
-  TODO function to set xkb file to latched sticky keys
+Please report bugs and feature requests at
+[[https://github.com/captainflasmr/xkb-mode/issues][GitHub Issues]].
 
-  TODO function to set xkb file locked sticky keys
+* Development
 
-  TODO function to map RAlt to Ctrl
-* Testing
+Byte-compile, lint, and test with:
 
-See CHANGELOG.org
+#+begin_src sh
+make compile
+make lint
+make test
+#+end_src
+
+Run ~make package-lint~ to check package metadata when ~package-lint~ is
+installed.

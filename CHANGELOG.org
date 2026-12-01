@@ -2,17 +2,15 @@
 #+author: James Dyer
 #+email: captainflasmr@gmail.com
 #+language: en
-#+options: ':t toc:nil author:nil email:nil num:nil title:nil
+#+options: toc:nil author:nil email:nil num:nil title:nil
 #+startup: showall
 
 This document contains the release notes for each tagged commit on the
 project's main git repository: [[https://github.com/captainflasmr/xkb-mode]].
 
-With a roadmap and issues also supplied.
+* Versions
 
-* Whats New
-
-Version 0.3.0 (unreleased)
+** 0.3.0 on <2026-12-01 Tue>
 
 - Add `lexical-binding` for byte-compiler cleanliness.
 - Recognize extensionless XKB files from their contents.
@@ -23,43 +21,28 @@ Version 0.3.0 (unreleased)
   with syntax-aware indentation.
 - Fix font-lock for `<...>` key names, `type[GroupN]` values, and
   `ISO_*`/`XF86` keysyms, and remove duplicate patterns.
+- Add ERT tests, a Makefile, and GitHub Actions CI.
 
-Version 0.2.0
+** 0.2.0 on <2024-05-06 Mon>
 
 - Correct version from 0.6.0 to 0.2.0 to reflect the actual stage of development.
 - Remove the 'Alternatives' section, streamlining the introduction.
 - Improve code formatting for better readability and maintenance. This includes more consistent use of newlines and arrangement of font lock faces.
 - Use `#'` prefix for function symbols as a best practice, explicitly marking `xkb-indent-line` as a function, enhancing code clarity.
 
-* ISSUES
-
-NONE
-
-* ROADMAP
-
-** TODO function to set xkb file to latched sticky keys
-** TODO function to set xkb file locked sticky keys
-** TODO function to map RAlt to Ctrl
-
-* Versions
-
 ** 0.1.0 on <2024-05-05 Sun>
 
 Inception
 
-* Testing
+* Development
 
-developing locally using:
-#+begin_src elisp
-(use-package xkb-mode
-   :load-path "~/repos/xkb-mode"
+Byte-compile, lint, and test with:
+
+#+begin_src sh
+make compile
+make lint
+make test
 #+end_src
 
-commiting to github then removing ~/.config/emacs/elpa/xkb-mode, changing emacs init to:
-
-#+begin_src elisp
-(use-package xkb-mode
-  :vc (:fetcher github :repo "captainflasmr/xkb-mode")
-#+end_src
-
-restart emacs and test
+Run ~make package-lint~ to check package metadata when ~package-lint~ is
+installed.

@@ -65,6 +65,30 @@
     (when (< (current-column) indent)
       (back-to-indentation))))
 
+(defun xkb--match-type-value (limit)
+  "Match an XKB type value outside comments and strings, up to LIMIT."
+  (let (found)
+    (while (and (not found)
+                (re-search-forward
+                 "\\<type\\(?:\\s-*\\[[^]]+\\]\\)?\\s-*=\\s-*\"\\([^\"]*\\)\""
+                 limit t))
+      (let ((state (save-excursion
+                     (syntax-ppss (match-beginning 0)))))
+        (unless (or (nth 3 state) (nth 4 state))
+          (setq found t))))
+    found))
+
+(defun xkb--match-key-name (limit)
+  "Match an XKB key name outside comments and strings, up to LIMIT."
+  (let (found)
+    (while (and (not found)
+                (re-search-forward "<[[:alnum:]_]+>" limit t))
+      (let ((state (save-excursion
+                     (syntax-ppss (match-beginning 0)))))
+        (unless (or (nth 3 state) (nth 4 state))
+          (setq found t))))
+    found))
+
 (defconst xkb-font-lock-keywords
   `(
     ;; Keywords and sections.
@@ -90,8 +114,7 @@
                    'words)
       . font-lock-function-name-face)
     ;; Type name in type= "..." or type[GroupN] = "...".
-    ("\\<type\\(?:\\s-*\\[[^]]+\\]\\)?\\s-*=\\s-*\"\\([^\"]*\\)\""
-     1 font-lock-type-face t)
+    (xkb--match-type-value (1 font-lock-type-face t))
     ;; Keysyms in symbols[GroupN] = [ ... ].
     ("\\<symbols\\(?:\\s-*\\[[^]]+\\]\\)?\\s-*=\\s-*\\[\\([^]]*\\)\\]"
      1 font-lock-constant-face)
@@ -127,7 +150,7 @@
     ;; Bare keysyms and identifiers.
     ("\\<[A-Za-z_][A-Za-z0-9_]*\\>" . font-lock-variable-name-face)
     ;; Key names such as <TLDE>, <AE01>, and <ESC>.
-    ("<[[:alnum:]_]+>" 0 font-lock-variable-name-face t))
+    (xkb--match-key-name (0 font-lock-variable-name-face t)))
   "Font-lock keywords for `xkb-mode'.")
 
 ;;;###autoload
